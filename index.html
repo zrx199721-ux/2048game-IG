@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048 AI 竞速赛</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <header>
+            <h1>2048 AI 竞速赛</h1>
+            <div class="header-controls">
+                <button id="start-race-btn">🏁 开始竞速</button>
+                <button id="stop-race-btn">⏹️ 停止竞速</button>
+            </div>
+        </header>
+        
+        <div class="games-container">
+            <!-- 左侧AI思考区域 -->
+            <div class="ai-thinking-panel" id="ai-thinking-1">
+                <h3>🤖 AI-1 思考过程</h3>
+                <div class="thinking-content">
+                    <p>等待AI开始思考...</p>
+                </div>
+            </div>
+            
+            <!-- 中央游戏区域 -->
+            <div class="central-games">
+                <!-- 左侧游戏 -->
+                <div class="game-section">
+                    <h2>🤖 AI玩家 1</h2>
+                    <div class="score-container">
+                        <div class="score-box">
+                            <span class="score-label">分数</span>
+                            <span id="score-1">0</span>
+                        </div>
+                        <div class="score-box">
+                            <span class="score-label">最高数字</span>
+                            <span id="max-tile-1">2</span>
+                        </div>
+                    </div>
+                    
+                    <div class="game-container">
+                        <div class="game-board" id="game-board-1">
+                            <!-- 游戏方块将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <div class="ai-controls">
+                        <button id="ai-btn-1">AI-1 自动玩</button>
+                        <button id="new-game-btn-1">新游戏</button>
+                    </div>
+                </div>
+                
+                <!-- 右侧游戏 -->
+                <div class="game-section">
+                    <h2>🤖 AI玩家 2</h2>
+                    <div class="score-container">
+                        <div class="score-box">
+                            <span class="score-label">分数</span>
+                            <span id="score-2">0</span>
+                        </div>
+                        <div class="score-box">
+                            <span class="score-label">最高数字</span>
+                            <span id="max-tile-2">2</span>
+                        </div>
+                    </div>
+                    
+                    <div class="game-container">
+                        <div class="game-board" id="game-board-2">
+                            <!-- 游戏方块将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <div class="ai-controls">
+                        <button id="ai-btn-2">AI-2 自动玩</button>
+                        <button id="new-game-btn-2">新游戏</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 右侧AI思考区域 -->
+            <div class="ai-thinking-panel" id="ai-thinking-2">
+                <h3>🤖 AI-2 思考过程</h3>
+                <div class="thinking-content">
+                    <p>等待AI开始思考...</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 竞速状态显示 -->
+        <div class="race-status" id="race-status" style="display: none;">
+            <h3>🏁 竞速进行中...</h3>
+            <div class="race-info">
+                <div class="race-item">
+                    <span>AI-1 最高数字:</span>
+                    <span id="race-max-1">2</span>
+                </div>
+                <div class="race-item">
+                    <span>AI-2 最高数字:</span>
+                    <span id="race-max-2">2</span>
+                </div>
+                <div class="race-item">
+                    <span>领先者:</span>
+                    <span id="race-leader">-</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-over" id="game-over" style="display: none;">
+            <div class="game-over-content">
+                <h2>游戏结束！</h2>
+                <p>AI-1 最终分数: <span id="final-score-1">0</span></p>
+                <p>AI-2 最终分数: <span id="final-score-2">0</span></p>
+                <p>获胜者: <span id="winner">-</span></p>
+                <button id="restart-btn">重新开始</button>
+            </div>
+        </div>
+        
+        <div class="win-message" id="win-message" style="display: none;">
+            <div class="win-content">
+                <h2>恭喜！有AI达到了2048！</h2>
+                <p>获胜者: <span id="win-ai">-</span></p>
+                <button id="continue-btn">继续游戏</button>
+                <button id="new-game-win-btn">新游戏</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
